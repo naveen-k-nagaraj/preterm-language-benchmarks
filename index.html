@@ -101,8 +101,17 @@ footer{font-size:14px;color:var(--mute)}
 .citebtn{margin-top:0;min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}
 .citebtn.pri{background:#0b5d63;color:#fff;border-color:light-dark(#0b5d63,#5fb3b9)}
 .byline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;font-weight:700;opacity:.95;margin:.35em 0 .6em}
-.citepill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:var(--bandink);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
-.citepill:hover{background:rgba(255,255,255,.22)}
+.citepill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:var(--bandink);font:600 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.citepill:hover,.citepill[aria-expanded=true]{background:rgba(255,255,255,.24)}
+.citepanel{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:12px 0 14px;max-width:96ch;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.citepanel[hidden]{display:none}
+.citepanel p{opacity:1;max-width:none}
+.citepanel-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.citepanel-hd h3{margin:0;font-size:17px;color:var(--ink)}
+.citeclose{min-height:34px;padding:0 10px;margin:0;font-size:14px}
+.citefallback{grid-column:1/-1;margin-top:6px;padding:10px 12px;background:var(--soft);border:1px solid var(--rule);border-radius:8px}
+.citefallback label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.citefallback textarea{width:100%;font:13px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--teal);border-radius:6px;padding:8px 10px;resize:vertical}
 .citeacts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--rule)}
 @media(max-width:600px){table{font-size:13px}}
 </style>
@@ -111,7 +120,26 @@ footer{font-size:14px;color:var(--mute)}
 <header class="band">
 <div class="wrap">
 <h1>Bayley-III Language Benchmarks in Very and Extremely Preterm Children (Ages 2–3)</h1>
-<div class="byline"><span>Compiled by Naveen K. Nagaraj, PhD &amp; Beula M. Magimairaj, PhD · ListenLearn.org (<a href="https://listenlearn.org/about-us/" target="_blank" rel="noopener" style="color:var(--bandink);text-decoration:underline">About Us</a>)</span><a href="#cite" class="citepill">Cite this resource ↓</a></div>
+<div class="byline"><span>Compiled by Naveen K. Nagaraj, PhD &amp; Beula M. Magimairaj, PhD · ListenLearn.org (<a href="https://listenlearn.org/about-us/" target="_blank" rel="noopener" style="color:var(--bandink);text-decoration:underline">About Us</a>)</span><button type="button" class="citepill" id="cite-toggle" aria-expanded="false" aria-controls="cite-panel">Cite this resource <span aria-hidden="true">▾</span></button></div>
+<div class="citepanel" id="cite-panel" role="region" aria-label="How to cite this resource" hidden>
+  <div class="citepanel-hd">
+    <h3>How to cite this resource</h3>
+    <button type="button" class="btn citeclose" id="cite-close" aria-label="Close citation panel">Close ×</button>
+  </div>
+  <p class="citenote">Cite this page when referencing the interactive benchmark synthesis or overlay tool; cite the original study’s DOI (linked in the table below) when reporting individual cohort values.</p>
+  <div class="citerow">
+    <div><div class="citelbl">APA 7th (ASHA / Speech-Language &amp; Psychology)</div><p class="citecode" id="cite-apa-top"></p></div>
+    <button type="button" class="btn citebtn" id="copy-apa-top">Copy APA</button>
+  </div>
+  <div class="citerow">
+    <div><div class="citelbl">AMA 11th (Pediatrics / Neonatology)</div><p class="citecode" id="cite-ama-top"></p></div>
+    <button type="button" class="btn citebtn" id="copy-ama-top">Copy AMA</button>
+  </div>
+  <div class="citeacts">
+    <button type="button" class="btn citebtn pri" id="dl-ris-top">Download .ris (EndNote / Zotero / Mendeley)</button>
+    <span style="font-size:13px;color:var(--mute)">Saves <code>listenlearn-preterm-bayley3-benchmarks.ris</code> with canonical URL <code>https://listenlearn.org/preterm-language-benchmarks/</code></span>
+  </div>
+</div>
 <p>Interactive reference for clinicians, researchers, and developmental follow-up teams, comparing 60 source-verified Bayley-III language scores (language composite, receptive scaled, and expressive scaled) from 21 published studies (19 cohorts) born very (&lt;32 weeks) or extremely (&lt;28 weeks) preterm with term controls. Enter your own sample mean, SD, and <em>n</em> locally in the browser to overlay your cohort.</p>
 <div class="figs">
 <div><b>75–94</b><span>Bayley-III language composite means of preterm groups at ~2 y (most whole cohorts 81–94)</span></div>
@@ -119,7 +147,7 @@ footer{font-size:14px;color:var(--mute)}
 <div><b>105–109</b><span>Term-control means in the same studies</span></div>
 <div><b>60</b><span>Bayley-III values across 21 studies, each rechecked against its source</span></div>
 </div>
-<nav class="scroll" aria-label="Sections"><a href="#chart">Chart</a><a href="#paired">Both ages</a><a href="#table">All values</a><a href="#methods">Methods and caveats</a><a href="#cite">Cite</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#chart">Chart</a><a href="#paired">Both ages</a><a href="#table">All values</a><a href="#methods">Methods and caveats</a><a href="#cite" id="nav-cite">Cite</a></nav>
 </div>
 </header>
 
@@ -464,41 +492,91 @@ $('tf').addEventListener('change', drawTable);
 
 function all() { drawForest(); drawTable(); }
 all();
+// iframe auto-resize helper
+let notifyHeight = () => {};
+if (window.parent && window.parent !== window) {
+  let lastH = 0;
+  const postHeight = () => {
+    const endEl = document.getElementById('methods') || document.body;
+    const h = Math.ceil(endEl.getBoundingClientRect().bottom + window.scrollY);
+    if (h > 0 && Math.abs(h - lastH) > 2) {
+      lastH = h;
+      window.parent.postMessage({ type: 'listenlearn-benchmarks-resize', height: h }, '*');
+    }
+  };
+  notifyHeight = () => requestAnimationFrame(postHeight);
+  if ('ResizeObserver' in window) {
+    const roH = new ResizeObserver(postHeight);
+    document.querySelectorAll('header.band, section.band').forEach(el => roH.observe(el));
+  }
+  window.addEventListener('load', postHeight);
+  postHeight();
+}
+
 // citations
 const citeUrl = 'https://listenlearn.org/preterm-language-benchmarks/';
 const accessed = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const apaText = `Nagaraj, N. K., & Magimairaj, B. M. (2026). Bayley-III language benchmarks in very and extremely preterm children (Ages 2\u20133) [Interactive online reference]. ListenLearn.org. Retrieved ${accessed}, from ${citeUrl}`;
 const amaText = `Nagaraj NK, Magimairaj BM. Bayley-III Language Benchmarks in Very and Extremely Preterm Children (Ages 2\u20133). ListenLearn.org for Professionals. Updated December 2026. Accessed ${accessed}. ${citeUrl}`;
-$('cite-apa').innerHTML = `Nagaraj, N. K., &amp; Magimairaj, B. M. (2026). <em>Bayley-III language benchmarks in very and extremely preterm children (Ages 2\u20133)</em> [Interactive online reference]. ListenLearn.org. Retrieved ${esc(accessed)}, from ${esc(citeUrl)}`;
-$('cite-ama').textContent = amaText;
+const apaHtml = `Nagaraj, N. K., &amp; Magimairaj, B. M. (2026). <em>Bayley-III language benchmarks in very and extremely preterm children (Ages 2\u20133)</em> [Interactive online reference]. ListenLearn.org. Retrieved ${esc(accessed)}, from ${esc(citeUrl)}`;
+['cite-apa', 'cite-apa-top'].forEach(id => { $(id).innerHTML = apaHtml; });
+['cite-ama', 'cite-ama-top'].forEach(id => { $(id).textContent = amaText; });
+
+function showManualCopy(text, btn) {
+  const row = btn.closest('.citerow');
+  if (!row) return;
+  let box = row.querySelector('.citefallback');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'citefallback';
+    box.innerHTML = '<label>Clipboard copy is blocked in this embedded view — press Ctrl+C (or ⌘C) to copy:</label><textarea rows="3" readonly></textarea>';
+    row.appendChild(box);
+  }
+  const ta = box.querySelector('textarea');
+  ta.value = text;
+  box.hidden = false;
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  notifyHeight();
+}
 
 function copyCite(text, btn) {
-  const orig = btn.textContent;
-  const done = () => {
-    btn.textContent = 'Copied!';
-    setTimeout(() => { btn.textContent = orig; }, 1800);
+  const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
+  const flash = label => {
+    btn.textContent = label;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = orig; }, 2000);
   };
   const fallback = () => {
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
-    try { document.execCommand('copy'); } catch {}
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
     document.body.removeChild(ta);
-    done();
+    if (ok) {
+      flash('Copied!');
+    } else {
+      showManualCopy(text, btn);
+      flash('Select & Ctrl+C');
+    }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, fallback);
+    navigator.clipboard.writeText(text).then(() => flash('Copied!'), fallback);
   } else {
     fallback();
   }
 }
-$('copy-apa').addEventListener('click', () => copyCite(apaText, $('copy-apa')));
-$('copy-ama').addEventListener('click', () => copyCite(amaText, $('copy-ama')));
-$('dl-ris').addEventListener('click', () => {
+
+function downloadRis() {
   const d = new Date();
   const y2 = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
   const ris = [
@@ -522,24 +600,35 @@ $('dl-ris').addEventListener('click', () => {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 250);
-});
-if (window.parent && window.parent !== window) {
-  let lastH = 0;
-  const postHeight = () => {
-    const endEl = document.getElementById('methods') || document.body;
-    const h = Math.ceil(endEl.getBoundingClientRect().bottom + window.scrollY);
-    if (h > 0 && Math.abs(h - lastH) > 2) {
-      lastH = h;
-      window.parent.postMessage({ type: 'listenlearn-benchmarks-resize', height: h }, '*');
-    }
-  };
-  if ('ResizeObserver' in window) {
-    const roH = new ResizeObserver(postHeight);
-    document.querySelectorAll('header.band, section.band').forEach(el => roH.observe(el));
-  }
-  window.addEventListener('load', postHeight);
-  postHeight();
 }
+
+['copy-apa', 'copy-apa-top'].forEach(id => $(id).addEventListener('click', () => copyCite(apaText, $(id))));
+['copy-ama', 'copy-ama-top'].forEach(id => $(id).addEventListener('click', () => copyCite(amaText, $(id))));
+['dl-ris', 'dl-ris-top'].forEach(id => $(id).addEventListener('click', downloadRis));
+
+// inline citation panel toggle (works reliably inside cross-origin iframes)
+const citeToggle = $('cite-toggle');
+const citePanel = $('cite-panel');
+function setCiteOpen(open, returnFocus) {
+  citePanel.hidden = !open;
+  citeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  citeToggle.querySelector('span').textContent = open ? '▴' : '▾';
+  notifyHeight();
+  if (open) {
+    $('copy-apa-top').focus();
+  } else if (returnFocus) {
+    citeToggle.focus();
+  }
+}
+citeToggle.addEventListener('click', () => setCiteOpen(citePanel.hidden, false));
+$('cite-close').addEventListener('click', () => setCiteOpen(false, true));
+$('nav-cite').addEventListener('click', e => {
+  e.preventDefault();
+  setCiteOpen(true, false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !citePanel.hidden) setCiteOpen(false, true);
+});
 }
 </script>
 </body>
