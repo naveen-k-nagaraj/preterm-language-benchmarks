@@ -1,0 +1,19 @@
+# Local Netlify folder
+.netlify/
+
+# OS and Google Drive metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies
+node_modules/
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
