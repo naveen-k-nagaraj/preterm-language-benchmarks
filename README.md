@@ -8,7 +8,9 @@ Built as a pure static HTML/CSS/JavaScript page (`index.html`) with no backend, 
 
 - **Permanent page (ListenLearn.org):** https://listenlearn.org/preterm-language-benchmarks/
 - **ListenLearn for Professionals hub:** https://listenlearn.org/professionals/
-- **Standalone GitHub Pages app:** https://naveen-k-nagaraj.github.io/preterm-language-benchmarks/
+- **Old GitHub Pages address:** https://naveen-k-nagaraj.github.io/preterm-language-benchmarks/ now sends visitors to the ListenLearn.org page.
+
+> The tool itself is now served from the `listenlearn-site` repo (`data/preterm-language-benchmarks.source.html`, built into `/preterm-language-benchmarks/`). The last standalone version of `index.html` is commit `1e5ccf8` in this repo's history.
 
 ## Key Features
 
